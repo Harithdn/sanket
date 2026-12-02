@@ -32,3 +32,22 @@ Local 12-word overlap, main text: 0.079%
 ```
 
 The manuscript was written anew from the measured project facts. Factual values, proper names and cited reference titles are retained; prose, structure, captions and figures are original.
+
+## Condensed Data Science AAT dataset report
+
+[`dataset_report_DS_AAT.pdf`](dataset_report_DS_AAT.pdf) is the three-page edition of `Dataset report - Sanket.pdf`:
+
+1. **Cover:** department letterhead and name, paper title, both students and USNs, date, and the required Data Science `22AI51` AAT statement.
+2. **Dataset and preprocessing:** sources, canonical schema, variables, area-weighting and missing-data formulas, processing flow, lead-coverage heatmap, cleaning rules and chronological split.
+3. **Statistical analysis:** ensemble/bias/error/label equations, error summary, four lead-day plots, tail-quantile and cleaning-effect visualisations, findings and limitations.
+
+The report preserves the source report's **no-imputation policy**: the median-fill expression is shown explicitly as rejected, and missing weather values remain absent rather than becoming fabricated observations.
+
+`build_dataset_report_ds_aat.py` draws the tables and five figures as vector graphics and reuses the two institutional marks from the source cover. It needs ReportLab, PyMuPDF and DejaVu fonts.
+
+```bash
+python Research_paper/Final/build_dataset_report_ds_aat.py
+python Research_paper/Final/build_dataset_report_ds_aat.py --check
+```
+
+The `--check` command verifies exactly three A4 pages, the PDF title metadata, every required cover field, expected formulas and figures, text bounds, and that the condensed PDF is smaller than the source report.
